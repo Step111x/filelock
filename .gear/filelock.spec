@@ -10,8 +10,8 @@ Release: alt2
 Summary: A platform independent file lock for Python
 License: Unlicense
 Group: Development/Python3
-# Source-git: https://github.com/benediktschmitt/py-filelock.git
-Url: https://pypi.python.org/pypi/filelock
+# Source-git: https://github.com/tox-dev/py-filelock
+Url: https://pypi.org/project/filelock/
 
 Source: %name-%version.tar
 
