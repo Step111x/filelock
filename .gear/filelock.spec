@@ -19,7 +19,10 @@ BuildRequires(pre): rpm-build-python3
 BuildRequires: python3(setuptools_scm)
 
 %if_with check
-BuildRequires: pytest3
+BuildRequires: python3(tox)
+BuildRequires: python3(tox_no_deps)
+BuildRequires: python3(tox_console_scripts)
+BuildRequires: python3(pytest)
 %endif
 
 BuildArch: noarch
@@ -44,7 +47,10 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 
 %check
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-pytest3 -xvv test.py
+export PIP_NO_BUILD_ISOLATION=no
+export PIP_NO_INDEX=YES
+export TOXENV=py3
+tox.py3 --sitepackages --no-deps --console-scripts -vvr -s false -- -vra tests
 
 %files
 %doc LICENSE README.md
