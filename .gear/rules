@@ -1,1 +1,2 @@
+spec: .gear/filelock.spec
 tar: v@version@:.
