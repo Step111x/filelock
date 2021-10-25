@@ -16,6 +16,7 @@ Url: https://pypi.org/project/filelock/
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires: python3(setuptools_scm)
 
 %if_with check
 BuildRequires: pytest3
@@ -34,12 +35,15 @@ the same lock object twice, it will not block.
 %setup
 
 %build
+export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_build
 
 %install
+export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_install
 
 %check
+export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 pytest3 -xvv test.py
 
 %files
