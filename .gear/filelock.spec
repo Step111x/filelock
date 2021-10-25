@@ -47,10 +47,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 pytest3 -xvv test.py
 
 %files
-%doc LICENSE.rst README.rst
-%python3_sitelibdir/filelock.py
-%python3_sitelibdir/__pycache__/filelock.*.py*
-%python3_sitelibdir/filelock-*.egg-info/
+%doc LICENSE README.md
+%python3_sitelibdir/%oname/
+%python3_sitelibdir/%oname-%version-py%_python3_version.egg-info/
 
 %changelog
 * Sun Jul 25 2021 Grigory Ustinov <grenka@altlinux.org> 3.0.10-alt2
