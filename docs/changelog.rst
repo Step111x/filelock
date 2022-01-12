@@ -1,6 +1,19 @@
 Changelog
 =========
 
+v3.4.2 (2021-12-16)
+-------------------
+- Drop support for python ``3.6``
+
+v3.4.1 (2021-12-16)
+-------------------
+- Add ``stacklevel`` to deprecation warnings for argument name change
+
+v3.4.0 (2021-11-16)
+-------------------
+- Add correct spelling of poll interval parameter for :meth:`acquire <filelock.BaseFileLock.acquire>` method, raise
+  deprecation warning when using the misspelled form :pr:`119` - by :user:`XuehaiPan`.
+
 v3.3.2 (2021-10-29)
 -------------------
 - Accept path types (like ``pathlib.Path`` and ``pathlib.PurePath``) in the constructor for ``FileLock`` objects.
