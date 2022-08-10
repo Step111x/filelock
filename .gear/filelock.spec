@@ -1,9 +1,9 @@
 %define _unpackaged_files_terminate_build 1
-%define oname filelock
+%define pypi_name filelock
 
 %def_with check
 
-Name: python3-module-%oname
+Name: python3-module-%pypi_name
 Version: 3.6.0
 Release: alt1
 
@@ -16,12 +16,13 @@ Url: https://pypi.org/project/filelock/
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-python3
+
+# build backend and its deps
+BuildRequires: python3(setuptools)
+BuildRequires: python3(wheel)
 BuildRequires: python3(setuptools_scm)
 
 %if_with check
-BuildRequires: python3(tox)
-BuildRequires: python3(tox_no_deps)
-BuildRequires: python3(tox_console_scripts)
 BuildRequires: python3(pytest)
 %endif
 
@@ -39,23 +40,20 @@ the same lock object twice, it will not block.
 
 %build
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-%python3_build
+%pyproject_build
 
 %install
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-%python3_install
+%pyproject_install
 
 %check
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-export PIP_NO_BUILD_ISOLATION=no
-export PIP_NO_INDEX=YES
-export TOXENV=py3
-tox.py3 --sitepackages --no-deps --console-scripts -vvr -s false -- -vra tests
+%tox_check_pyproject -- -vra tests
 
 %files
 %doc LICENSE README.md
-%python3_sitelibdir/%oname/
-%python3_sitelibdir/%oname-%version-py%_python3_version.egg-info/
+%python3_sitelibdir/filelock/
+%python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
 * Fri Mar 04 2022 Stanislav Levin <slev@altlinux.org> 3.6.0-alt1
