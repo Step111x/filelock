@@ -38,16 +38,24 @@ the same lock object twice, it will not block.
 %prep
 %setup
 
+# setuptools_scm implements a file_finders entry point which returns all files
+# tracked by SCM.
+if [ ! -d .git ]; then
+    git init
+    git config user.email author@example.com
+    git config user.name author
+    git add .
+    git commit -m 'release'
+    git tag '%version'
+fi
+
 %build
-export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %pyproject_build
 
 %install
-export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %pyproject_install
 
 %check
-export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %tox_check_pyproject -- -vra tests
 
 %files
