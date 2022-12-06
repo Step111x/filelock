@@ -59,7 +59,7 @@ fi
 %tox_check_pyproject -- -vra tests
 
 %files
-%doc LICENSE README.md
+%doc README.md
 %python3_sitelibdir/filelock/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
