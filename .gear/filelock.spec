@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.8.2
+Version: 3.9.0
 Release: alt1
 Summary: A platform independent file lock for Python
 License: Unlicense
@@ -60,6 +60,9 @@ fi
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Feb 01 2023 Stanislav Levin <slev@altlinux.org> 3.9.0-alt1
+- 3.8.2 -> 3.9.0.
+
 * Tue Dec 06 2022 Stanislav Levin <slev@altlinux.org> 3.8.2-alt1
 - 3.8.1 -> 3.8.2.
 
