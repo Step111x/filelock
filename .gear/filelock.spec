@@ -6,13 +6,12 @@
 Name: python3-module-%pypi_name
 Version: 3.8.2
 Release: alt1
-
 Summary: A platform independent file lock for Python
 License: Unlicense
 Group: Development/Python3
 Url: https://pypi.org/project/filelock/
 VCS: https://github.com/tox-dev/py-filelock
-
+BuildArch: noarch
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-python3
@@ -25,8 +24,6 @@ BuildRequires: python3(setuptools_scm)
 %if_with check
 BuildRequires: python3(pytest)
 %endif
-
-BuildArch: noarch
 
 %description
 This package contains a single module, which implements a platform independent
