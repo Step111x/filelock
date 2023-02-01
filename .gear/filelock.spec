@@ -52,7 +52,7 @@ fi
 %pyproject_install
 
 %check
-%tox_check_pyproject -- -vra tests
+%pyproject_run_pytest -vra tests
 
 %files
 %doc README.md
