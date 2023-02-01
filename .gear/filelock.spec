@@ -17,9 +17,8 @@ Source: %name-%version.tar
 BuildRequires(pre): rpm-build-python3
 
 # build backend and its deps
-BuildRequires: python3(setuptools)
-BuildRequires: python3(wheel)
-BuildRequires: python3(setuptools_scm)
+BuildRequires: python3(hatchling)
+BuildRequires: python3(hatch-vcs)
 
 %if_with check
 BuildRequires: python3(pytest)
