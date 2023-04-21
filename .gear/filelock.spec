@@ -13,15 +13,15 @@ Url: https://pypi.org/project/filelock/
 VCS: https://github.com/tox-dev/py-filelock
 BuildArch: noarch
 Source: %name-%version.tar
+Source1: %pyproject_deps_config_name
 
-BuildRequires(pre): rpm-build-python3
-
-# build backend and its deps
-BuildRequires: python3(hatchling)
-BuildRequires: python3(hatch-vcs)
+%pyproject_runtimedeps_metadata
+BuildRequires(pre): rpm-build-pyproject
+%pyproject_builddeps_build
 
 %if_with check
-BuildRequires: python3(pytest)
+%add_pyproject_deps_check_filter diff-cover
+%pyproject_builddeps_metadata_extra testing
 %endif
 
 %description
@@ -33,17 +33,9 @@ the same lock object twice, it will not block.
 
 %prep
 %setup
-
-# setuptools_scm implements a file_finders entry point which returns all files
-# tracked by SCM.
-if [ ! -d .git ]; then
-    git init
-    git config user.email author@example.com
-    git config user.name author
-    git add .
-    git commit -m 'release'
-    git tag '%version'
-fi
+%pyproject_scm_init
+%pyproject_deps_resync_build
+%pyproject_deps_resync_metadata
 
 %build
 %pyproject_build
