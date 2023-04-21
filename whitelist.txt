@@ -1,11 +1,18 @@
+addnodes
 autoclass
 autodoc
 autosectionlabel
 caplog
+contnode
+docutils
 eacces
+eisdir
+enosys
 extlinks
+fchmod
 filelock
-frameinfo
+filemode
+fromdocname
 fspath
 getframeinfo
 intersphinx
@@ -20,6 +27,7 @@ msvcrt
 nblck
 nitpicky
 notset
+perf
 pygments
 rdwr
 ro

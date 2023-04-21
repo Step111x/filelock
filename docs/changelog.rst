@@ -1,8 +1,54 @@
 Changelog
 =========
+v3.12.0 (2023-04-18)
+--------------------
+- Make the thread local behaviour something the caller can enable/disable via a flag during the lock creation, it's on
+  by default.
+- Better error handling on Windows.
+
+v3.11.0 (2023-04-06)
+--------------------
+- Make the lock thread local.
+
+v3.10.7 (2023-03-27)
+--------------------
+- Use ``fchmod`` instead of ``chmod`` to work around bug in PyPy via Anaconda.
+
+v3.10.6 (2023-03-25)
+--------------------
+- Enhance the robustness of the try/catch block in _soft.py. by :user:`jahrules`.
+
+v3.10.5 (2023-03-25)
+--------------------
+- Add explicit error check as certain UNIX filesystems do not support flock. by :user:`jahrules`.
+
+v3.10.4 (2023-03-24)
+--------------------
+- Update os.open to preserve mode= for certain edge cases. by :user:`jahrules`.
+
+v3.10.3 (2023-03-23)
+--------------------
+- Fix permission issue - by :user:`jahrules`.
+
+v3.10.2 (2023-03-22)
+--------------------
+- Bug fix for using filelock with threaded programs causing undesired file permissions - by :user:`jahrules`.
+
+v3.10.1 (2023-03-22)
+--------------------
+- Handle pickle for :class:`filelock.Timeout` :pr:`203` - by :user:`TheMatt2`.
+
+v3.10.0 (2023-03-15)
+--------------------
+- Add support for explicit file modes for lockfiles :pr:`192` - by :user:`jahrules`.
+
+v3.9.1 (2023-03-14)
+-------------------
+- Use ``time.perf_counter`` instead of ``time.monotonic`` for calculating timeouts.
+
 v3.9.0 (2022-12-28)
 -------------------
-- Move build backend to ``hatchling`` :pr:`185 - by :user:`gaborbernat`.
+- Move build backend to ``hatchling`` :pr:`185` - by :user:`gaborbernat`.
 
 v3.8.1 (2022-12-04)
 -------------------
