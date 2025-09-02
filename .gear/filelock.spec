@@ -22,7 +22,8 @@ BuildRequires(pre): rpm-build-pyproject
 
 %if_with check
 %add_pyproject_deps_check_filter diff-cover
-%pyproject_builddeps_metadata_extra testing
+%pyproject_builddeps_metadata
+%pyproject_builddeps_check
 %endif
 
 %description
@@ -37,6 +38,9 @@ the same lock object twice, it will not block.
 %pyproject_scm_init
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
+%if_with check
+%pyproject_deps_resync_check_depgroup test
+%endif
 
 %build
 %pyproject_build
