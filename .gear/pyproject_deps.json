@@ -1,21 +1,23 @@
 {
   "sources": {
-    "metadata": {
+    "check": {
       "deps": [
-        "covdefaults>=2.3; extra == \"testing\"",
-        "coverage>=7.6.10; extra == \"testing\"",
-        "diff-cover>=9.2.1; extra == \"testing\"",
-        "furo>=2024.8.6; extra == \"docs\"",
-        "pytest-asyncio>=0.25.2; extra == \"testing\"",
-        "pytest-cov>=6; extra == \"testing\"",
-        "pytest-mock>=3.14; extra == \"testing\"",
-        "pytest-timeout>=2.3.1; extra == \"testing\"",
-        "pytest>=8.3.4; extra == \"testing\"",
-        "sphinx-autodoc-typehints>=3; extra == \"docs\"",
-        "sphinx>=8.1.3; extra == \"docs\"",
-        "typing-extensions>=4.12.2; python_version < \"3.11\" and extra == \"typing\"",
-        "virtualenv>=20.28.1; extra == \"testing\""
+        "covdefaults>=2.3",
+        "diff-cover>=9.6",
+        "pytest-asyncio>=1.1",
+        "pytest-cov>=6.2.1",
+        "pytest-mock>=3.14.1",
+        "pytest-timeout>=2.4",
+        "pytest>=8.4.1",
+        "virtualenv>=20.33.1"
       ],
+      "srcargs": [
+        "test"
+      ],
+      "srctype": "pep735"
+    },
+    "metadata": {
+      "deps": [],
       "srctype": "metadata"
     },
     "pep517": {
@@ -23,7 +25,7 @@
     },
     "pep518": {
       "deps": [
-        "hatch-vcs>=0.4",
+        "hatch-vcs>=0.5",
         "hatchling>=1.27"
       ],
       "srctype": "pep518"
