@@ -14,7 +14,8 @@ VCS: https://github.com/tox-dev/py-filelock
 BuildArch: noarch
 Source: %name-%version.tar
 Source1: %pyproject_deps_config_name
-
+# manually manage runtime dependencies with metadata
+AutoReq: yes, nopython3
 %pyproject_runtimedeps_metadata
 BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
