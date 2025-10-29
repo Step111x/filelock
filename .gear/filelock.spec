@@ -1,5 +1,6 @@
 %define _unpackaged_files_terminate_build 1
 %define pypi_name filelock
+%define mod_name %pypi_name
 
 %def_with check
 
@@ -53,7 +54,7 @@ the same lock object twice, it will not block.
 
 %files
 %doc README.md
-%python3_sitelibdir/filelock/
+%python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
