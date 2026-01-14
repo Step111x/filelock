@@ -59,7 +59,7 @@ the same lock object twice, it will not block.
 
 %changelog
 * Tue Dec 16 2025 Stanislav Levin <slev@altlinux.org> 3.20.1-alt1
-- 3.20.0 -> 3.20.1.
+- 3.20.0 -> 3.20.1 (fixes: CVE-2025-68146).
 
 * Wed Oct 29 2025 Stanislav Levin <slev@altlinux.org> 3.20.0-alt1
 - 3.19.1 -> 3.20.0.
