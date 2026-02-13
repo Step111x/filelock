@@ -53,7 +53,6 @@ the same lock object twice, it will not block.
 %pyproject_run_pytest -vra tests
 
 %files
-%doc README.md
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
