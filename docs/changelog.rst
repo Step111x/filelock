@@ -3,12 +3,20 @@
 ###########
 
 ********************
+ 3.24.3 (2026-02-19)
+********************
+
+- 🐛 fix(unix): handle ENOENT race on FUSE/NFS during acquire :pr:`495`
+- 🐛 fix(ci): add trailing blank line after changelog entries :pr:`492`
+
+********************
  3.24.2 (2026-02-16)
 ********************
 
 - 🐛 fix(rw): close sqlite3 cursors and skip SoftFileLock Windows race :pr:`491`
 - 🐛 fix(test): resolve flaky write non-starvation test :pr:`490`
 - 📝 docs: restructure using Diataxis framework :pr:`489`
+
 *********************
  3.24.1 (2026-02-15)
 *********************
