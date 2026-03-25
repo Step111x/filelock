@@ -1,3 +1,2 @@
 spec: .gear/filelock.spec
 tar: @version@:.
-copy: .gear/pyproject_deps.json
