@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 3.20.3
-Release: alt1
+Release: alt0.p10.1
 Summary: A platform independent file lock for Python
 License: Unlicense
 Group: Development/Python3
@@ -14,17 +14,17 @@ Url: https://pypi.org/project/filelock/
 VCS: https://github.com/tox-dev/py-filelock
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+Patch: p10_test_fix.patch
+BuildRequires(pre): rpm-build-python3
+BuildRequires: python3-module-hatchling
+BuildRequires: python3-module-hatch-vcs
 
 %if_with check
-%add_pyproject_deps_check_filter diff-cover
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
+BuildRequires: python3-module-pytest
+BuildRequires: python3-module-pytest-asyncio
+BuildRequires: python3-module-pytest-mock
+BuildRequires: python3-module-pytest-timeout
+BuildRequires: python3-module-virtualenv
 %endif
 
 %description
@@ -36,12 +36,15 @@ the same lock object twice, it will not block.
 
 %prep
 %setup
-%pyproject_scm_init
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup test
-%endif
+%patch -p1
+if [ ! -d .git ]; then
+    git init
+    git config user.email author@example.com
+    git config user.name author
+    git add .
+    git commit -m "release"
+    git tag "%version"
+fi
 
 %build
 %pyproject_build
@@ -50,7 +53,7 @@ the same lock object twice, it will not block.
 %pyproject_install
 
 %check
-%pyproject_run_pytest -vra tests
+%pyproject_run_pytest -W ignore::pytest.PytestConfigWarning tests
 
 %files
 %doc README.md
@@ -58,6 +61,9 @@ the same lock object twice, it will not block.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Apr 01 2026 Anton Vyatkin <toni@altlinux.org> 3.20.3-alt0.p10.1
+- Backport to p10.
+
 * Wed Jan 14 2026 Stanislav Levin <slev@altlinux.org> 3.20.3-alt1
 - 3.20.1 -> 3.20.3 (fixes: CVE-2026-22701).
 
