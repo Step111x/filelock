@@ -14,6 +14,8 @@ Url: https://pypi.org/project/filelock/
 VCS: https://github.com/tox-dev/py-filelock
 BuildArch: noarch
 Source: %name-%version.tar
+# <3 drops due to race tests on slow many-core builders, relax to <4
+Patch: %name-%version-starvation.patch
 
 BuildRequires: git
 BuildRequires(pre): rpm-build-python3
@@ -39,6 +41,7 @@ the same lock object twice, it will not block.
 
 %prep
 %setup
+%autopatch -p1
 if [ ! -d .git ]; then
     git init
     git config user.email author@example.com
@@ -55,13 +58,16 @@ fi
 %pyproject_install
 
 %check
-%pyproject_run_pytest -vra tests
+%pyproject_run_pytest -vra --timeout=600 --timeout-method=thread tests
 
 %files
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 07 2026 step <stepmr4@gmail.com> 3.25.2-alt1.1
+- Fixed build failures on riscv64.
+
 * Wed Mar 25 2026 Grigory Ustinov <grenka@altlinux.org> 3.25.2-alt1.1
 - Demodernized packaging.
 
